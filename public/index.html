@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CyberSecure University ERP</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-badge">CS</span>
+          <div>
+            <h1>CyberSecure ERP</h1>
+            <p>Academic Demo v2</p>
+          </div>
+        </div>
+        <nav class="nav">
+          <button class="nav-link" data-view="login">🔐 Login</button>
+          <button class="nav-link" data-view="student">🎓 Student</button>
+          <button class="nav-link" data-view="faculty">👨‍🏫 Faculty</button>
+          <button class="nav-link" data-view="admin">⚙️ Admin</button>
+          <button class="nav-link" data-view="security">🛡️ Security Testing</button>
+          <button class="nav-link nav-alert" data-view="monitor">📊 Security Monitor</button>
+        </nav>
+        <div class="theme-toggle">
+          <span>Theme</span>
+          <button id="themeButton">Toggle</button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="header">
+          <div>
+            <h2 id="pageTitle">Login</h2>
+            <p id="pageSubtitle">Access the system securely</p>
+          </div>
+          <div class="user-chip" id="userChip">Not logged in</div>
+        </header>
+
+        <!-- LOGIN -->
+        <section class="card view" id="view-login">
+          <h3>Account Login</h3>
+          <p style="color:var(--muted);margin-bottom:12px">All demo passwords: <strong>password</strong></p>
+          <form id="loginForm" class="form">
+            <label>Email</label>
+            <input type="email" name="email" placeholder="student1@demo.edu" required />
+            <label>Password</label>
+            <input type="password" name="password" required />
+            <button type="submit">Login</button>
+            <button type="button" id="logoutButton" class="ghost">Logout</button>
+          </form>
+          <div class="status" id="loginStatus"></div>
+        </section>
+
+        <!-- STUDENT -->
+        <section class="grid view" id="view-student">
+          <div class="card"><h3>Attendance</h3><ul id="studentAttendance"></ul></div>
+          <div class="card"><h3>Courses</h3><ul id="studentCourses"></ul></div>
+          <div class="card"><h3>Fee Status</h3><div id="studentFees"></div></div>
+          <div class="card"><h3>Profile</h3><div id="studentProfile"></div></div>
+          <div class="card">
+            <h3>Update Profile</h3>
+            <form id="profileForm" class="form">
+              <label>Phone</label><input type="text" name="phone" required />
+              <label>Address</label><input type="text" name="address" required />
+              <button type="submit">Submit</button>
+            </form>
+            <div class="status" id="profileStatus"></div>
+          </div>
+        </section>
+
+        <!-- FACULTY -->
+        <section class="grid view" id="view-faculty">
+          <div class="card">
+            <h3>Mark Attendance</h3>
+            <form id="attendanceForm" class="form">
+              <label>Student ID</label><input type="number" name="studentId" required />
+              <label>Device ID</label><input type="text" name="deviceId" required />
+              <label>Timestamp</label><input type="datetime-local" name="timestamp" required />
+              <button type="submit">Record</button>
+            </form>
+            <div class="status" id="attendanceStatus"></div>
+          </div>
+          <div class="card">
+            <h3>Update Attendance</h3>
+            <form id="attendanceUpdateForm" class="form">
+              <label>Attendance ID</label><input type="number" name="id" required />
+              <label>Student ID</label><input type="number" name="studentId" required />
+              <label>Device ID</label><input type="text" name="deviceId" required />
+              <label>Timestamp</label><input type="datetime-local" name="timestamp" required />
+              <button type="submit">Update</button>
+            </form>
+            <div class="status" id="attendanceUpdateStatus"></div>
+          </div>
+          <div class="card"><h3>Student Records</h3><ul id="facultyStudents"></ul></div>
+          <div class="card"><h3>Attendance Logs</h3><ul id="attendanceLogs"></ul></div>
+          <div class="card">
+            <h3>Grades Upload</h3>
+            <button id="uploadGrades">Upload Grades</button>
+            <div class="status" id="gradesStatus"></div>
+          </div>
+        </section>
+
+        <!-- ADMIN -->
+        <section class="grid view" id="view-admin">
+          <div class="card"><h3>User Management</h3><ul id="adminUsers"></ul></div>
+          <div class="card"><h3>System Logs</h3><ul id="adminLogs"></ul></div>
+          <div class="card"><h3>Departments</h3><ul id="adminDepartments"></ul></div>
+          <div class="card">
+            <h3>Create Department</h3>
+            <form id="departmentForm" class="form">
+              <label>Name</label><input type="text" name="name" required />
+              <label>Head</label><input type="text" name="head" required />
+              <button type="submit">Add</button>
+            </form>
+            <div class="status" id="departmentStatus"></div>
+          </div>
+          <div class="card">
+            <h3>Create User</h3>
+            <form id="userCreateForm" class="form">
+              <label>Name</label><input type="text" name="name" required />
+              <label>Email</label><input type="email" name="email" required />
+              <label>Password</label><input type="password" name="password" required />
+              <label>Role</label><input type="text" name="role" placeholder="student | faculty | admin" required />
+              <label>Department ID</label><input type="number" name="departmentId" required />
+              <button type="submit">Create</button>
+            </form>
+            <div class="status" id="userCreateStatus"></div>
+          </div>
+        </section>
+
+        <!-- SECURITY TESTING -->
+        <section class="security-layout view" id="view-security">
+          <div class="security-card">
+            <header><h3>SQL Injection Demo</h3><p>Compare vulnerable vs parameterized query outputs.</p></header>
+            <div class="security-content" id="sqlInjection"></div>
+          </div>
+          <div class="security-card">
+            <header><h3>XSS Prevention Demo</h3><p>Raw input, sanitized output, and escaped HTML.</p></header>
+            <div class="security-content" id="xssDemo"></div>
+          </div>
+          <div class="security-card">
+            <header><h3>Authentication Failure</h3><p>Expired JWT behavior and enforced logout.</p></header>
+            <div class="security-content" id="authFailure"></div>
+          </div>
+          <div class="security-card">
+            <header><h3>HTTP vs HTTPS</h3><p>Transport security comparison.</p></header>
+            <div class="security-content" id="httpVsHttps"></div>
+          </div>
+        </section>
+
+        <!-- SECURITY MONITOR (NEW) -->
+        <section class="monitor-layout view" id="view-monitor">
+          <!-- Stats Row -->
+          <div class="monitor-stats" id="monitorStats">
+            <div class="stat-card stat-success"><div class="stat-num" id="statSuccess">—</div><div class="stat-label">Successful Logins</div></div>
+            <div class="stat-card stat-fail"><div class="stat-num" id="statFailed">—</div><div class="stat-label">Failed Logins</div></div>
+            <div class="stat-card stat-critical"><div class="stat-num" id="statSql">—</div><div class="stat-label">SQLi Attempts</div></div>
+            <div class="stat-card stat-warn"><div class="stat-num" id="statBlocked">—</div><div class="stat-label">Blocked Accounts</div></div>
+            <div class="stat-card stat-rate"><div class="stat-num" id="statRate">—</div><div class="stat-label">Rate Limit Hits</div></div>
+          </div>
+
+          <!-- Alert Panel -->
+          <div class="monitor-card">
+            <div class="monitor-card-header">
+              <h3>🚨 Security Alerts</h3>
+              <button class="refresh-btn" id="refreshMonitor">↺ Refresh</button>
+            </div>
+            <div id="alertPanel" class="alert-panel"></div>
+          </div>
+
+          <!-- Active Blocks -->
+          <div class="monitor-card">
+            <div class="monitor-card-header"><h3>🔒 Currently Blocked Accounts</h3></div>
+            <div id="activeBlocks" class="alert-panel"></div>
+          </div>
+
+          <!-- Nmap Scan -->
+          <div class="monitor-card">
+            <div class="monitor-card-header">
+              <h3>🔍 Network Scan (Nmap)</h3>
+              <button class="scan-btn" id="runScan">▶ Run Security Scan</button>
+            </div>
+            <div id="scanResults" class="scan-results">
+              <p style="color:var(--muted)">Click "Run Security Scan" to scan localhost for open ports and services.</p>
+            </div>
+          </div>
+
+          <!-- Security Headers -->
+          <div class="monitor-card">
+            <div class="monitor-card-header">
+              <h3>🛡️ Active Security Headers</h3>
+              <button class="refresh-btn" id="loadHeaders">Load Headers</button>
+            </div>
+            <div id="headersPanel" class="headers-panel"></div>
+          </div>
+
+          <!-- Audit Logs -->
+          <div class="monitor-card full-width">
+            <div class="monitor-card-header"><h3>📋 Recent Audit Logs</h3></div>
+            <div id="auditLogs" class="audit-table-wrap"></div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+    <script src="js/app.js"></script>
+  </body>
+</html>

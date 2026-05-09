@@ -1,0 +1,10 @@
+const express = require("express");
+const { manageUsers, createUserAccount, getSystemLogs, manageDepartments, createDepartmentRecord } = require("../controllers/adminController");
+const { authenticateJWT, authorizeRoles } = require("../middleware/authMiddleware");
+const router = express.Router();
+router.get("/users", authenticateJWT, authorizeRoles("admin"), manageUsers);
+router.post("/users", authenticateJWT, authorizeRoles("admin"), createUserAccount);
+router.get("/logs", authenticateJWT, authorizeRoles("admin"), getSystemLogs);
+router.get("/departments", authenticateJWT, authorizeRoles("admin"), manageDepartments);
+router.post("/departments", authenticateJWT, authorizeRoles("admin"), createDepartmentRecord);
+module.exports = router;

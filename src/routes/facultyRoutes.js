@@ -1,0 +1,11 @@
+const express = require("express");
+const { markAttendance, manageStudentRecords, uploadGrades, getAttendanceLogs, updateAttendance } = require("../controllers/facultyController");
+const { authenticateJWT, authorizeRoles } = require("../middleware/authMiddleware");
+const { validateAttendanceEntry, validateAttendanceUpdate } = require("../middleware/validation");
+const router = express.Router();
+router.post("/attendance", authenticateJWT, authorizeRoles("faculty"), validateAttendanceEntry, markAttendance);
+router.put("/attendance", authenticateJWT, authorizeRoles("faculty"), validateAttendanceUpdate, updateAttendance);
+router.get("/students", authenticateJWT, authorizeRoles("faculty"), manageStudentRecords);
+router.post("/grades", authenticateJWT, authorizeRoles("faculty"), uploadGrades);
+router.get("/attendance/logs", authenticateJWT, authorizeRoles("faculty"), getAttendanceLogs);
+module.exports = router;
